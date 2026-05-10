@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penilaian KPI HIMA ADBIS 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hijau: #679267;
+    --hijau-tua: #4a6b4a;
+    --hijau-muda: #e8f0e8;
+    --cream: #B4955F;
+    --cream-muda: #f5efe4;
+    --cream-gelap: #8a7040;
+    --putih: #fafaf8;
+    --teks: #2a2a2a;
+    --teks-muted: #6b6b6b;
+    --border: #d8d0c4;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --merah: #c0392b;
+    --kuning: #f39c12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--putih); color: var(--teks); min-height: 100vh; }
+  .header { background: var(--hijau-tua); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+  .header-logo { width: 36px; height: 36px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 14px; color: white; flex-shrink: 0; }
+  .header-title { font-family: 'DM Serif Display', serif; font-size: 16px; color: white; }
+  .header-sub { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 1px; }
+  .header-right { margin-left: auto; }
+  .admin-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .admin-btn:hover { background: rgba(255,255,255,0.25); }
+  .container { max-width: 600px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  .card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--hijau-tua); margin-bottom: 0.25rem; }
+  .card-sub { font-size: 13px; color: var(--teks-muted); margin-bottom: 1.5rem; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--teks-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  select, input[type="text"], input[type="password"], input[type="date"], input[type="number"] {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--teks); background: var(--putih);
+    transition: border-color 0.2s; margin-bottom: 1rem;
+  }
+  input[type="number"] { -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-color: var(--putih); cursor: pointer; }
+  select:focus, input:focus { outline: none; border-color: var(--hijau); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; }
+  .btn-primary { background: var(--hijau-tua); color: white; }
+  .btn-primary:hover { background: var(--hijau); }
+  .btn-secondary { background: white; color: var(--teks); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--cream-muda); }
+  .btn-cream { background: var(--cream); color: white; }
+  .btn-cream:hover { background: var(--cream-gelap); }
+  .btn-full { width: 100%; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 10px; }
+  .progress-wrap { margin-bottom: 1rem; }
+  .progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--teks-muted); margin-bottom: 6px; }
+  .progress-bar { height: 6px; background: var(--hijau-muda); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--hijau); border-radius: 3px; transition: width 0.4s ease; }
+  .person-card { background: var(--hijau-muda); border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--hijau-tua); color: white; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 15px; flex-shrink: 0; }
+  .person-nama { font-weight: 600; font-size: 14px; }
+  .person-jabatan { font-size: 12px; color: var(--teks-muted); margin-top: 2px; }
+  .kpi-block { margin-bottom: 1.25rem; }
+  .kpi-head { font-size: 12px; font-weight: 600; color: var(--cream-gelap); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .kpi-nama { font-size: 14px; color: var(--teks); margin-bottom: 10px; }
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  .opt-btn { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; background: white; color: var(--teks); text-align: left; transition: all 0.15s; }
+  .opt-btn:hover { border-color: var(--hijau); background: var(--hijau-muda); }
+  .opt-btn.selected { background: var(--hijau-tua); border-color: var(--hijau-tua); color: white; font-weight: 500; }
+  .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+  /* SLIDER */
+  .slider-wrap { margin-top: 8px; }
+  .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .slider-val { font-size: 24px; font-weight: 700; color: var(--hijau-tua); min-width: 44px; text-align: center; }
+  input[type="range"] {
+    flex: 1; height: 6px; border-radius: 3px; background: var(--hijau-muda);
+    outline: none; border: none; padding: 0; margin: 0; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+  }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--hijau-tua); cursor: pointer; border: 3px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--hijau-tua); cursor: pointer; border: 3px solid white; }
+  .slider-label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+  .label-green { background: var(--hijau-muda); color: var(--hijau-tua); }
+  .label-yellow { background: #fef9e7; color: #7d6608; }
+  .label-red { background: #fdf2f2; color: var(--merah); }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--teks-muted); padding: 0 2px; }
+
+  /* DATA KONTEKS */
+  .data-section { background: var(--cream-muda); border: 1px solid var(--cream); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 1.5rem; }
+  .data-section-title { font-size: 12px; font-weight: 600; color: var(--cream-gelap); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .data-row { display: flex; flex-direction: column; gap: 5px; }
+  .data-label { font-size: 12px; font-weight: 500; color: var(--cream-gelap); }
+  .data-input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; font-family: 'DM Sans', sans-serif; text-align: center; background: white; margin-bottom: 0; font-weight: 600; color: var(--teks); }
+  .data-input:focus { outline: none; border-color: var(--hijau); }
+
+  .summary-person { margin-bottom: 1.25rem; }
+  .summary-nama { font-weight: 600; font-size: 14px; margin-bottom: 8px; color: var(--hijau-tua); }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-kpi { color: var(--teks-muted); }
+  .summary-val { background: var(--hijau-muda); color: var(--hijau-tua); font-weight: 600; font-size: 12px; padding: 3px 10px; border-radius: 20px; }
+  .done-icon { width: 64px; height: 64px; background: var(--hijau-muda); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+  .done-icon svg { width: 32px; height: 32px; stroke: var(--hijau-tua); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .jabatan-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .jabatan-card { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.15s; background: white; }
+  .jabatan-card:hover { border-color: var(--hijau); background: var(--hijau-muda); }
+  .jabatan-card.selected { border-color: var(--hijau-tua); background: var(--hijau-tua); }
+  .jabatan-card.selected .jabatan-label { color: white; }
+  .jabatan-icon { font-size: 22px; margin-bottom: 6px; }
+  .jabatan-label { font-size: 12px; font-weight: 600; color: var(--teks); }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 1rem; }
+  .modal { background: white; border-radius: var(--radius); padding: 1.5rem; width: 100%; max-width: 360px; }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--hijau-tua); margin-bottom: 0.25rem; }
+  .modal-sub { font-size: 13px; color: var(--teks-muted); margin-bottom: 1.25rem; }
+  .error-msg { font-size: 13px; color: #c0392b; margin-top: -0.5rem; margin-bottom: 0.75rem; }
+  .admin-panel { background: var(--cream-muda); border: 1px solid var(--cream); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .admin-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--cream-gelap); margin-bottom: 0.25rem; }
+  .admin-sub { font-size: 13px; color: var(--teks-muted); margin-bottom: 1.5rem; }
+  .resp-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .resp-nama { font-size: 14px; font-weight: 500; }
+  .resp-info { font-size: 12px; color: var(--teks-muted); margin-top: 2px; }
+  .resp-count { background: var(--hijau-muda); color: var(--hijau-tua); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .empty-state { text-align: center; padding: 2rem; color: var(--teks-muted); font-size: 14px; }
+  .tag-dept { display: inline-block; background: var(--cream-muda); color: var(--cream-gelap); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-left: 6px; }
+  .loading { text-align: center; padding: 1.5rem; color: var(--teks-muted); font-size: 14px; }
+  .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--hijau-muda); border-top-color: var(--hijau); border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .week-info { background: var(--hijau-muda); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 13px; color: var(--hijau-tua); margin-bottom: 1rem; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">HA</div>
+  <div>
+    <div class="header-title">HIMA ADBIS 2026</div>
+    <div class="header-sub">Sistem Penilaian KPI</div>
+  </div>
+  <div class="header-right">
+    <button class="admin-btn" onclick="bukaAdmin()">🔐 Admin</button>
+  </div>
+</div>
+
+<div class="container">
+  <div id="s-login">
+    <div class="card">
+      <div class="card-title">Selamat datang</div>
+      <div class="card-sub">Pilih jabatanmu untuk memulai penilaian KPI.</div>
+      <div class="field-label">Jabatan</div>
+      <div class="jabatan-grid">
+        <div class="jabatan-card" onclick="pilihJabatan('TLM',this)"><div class="jabatan-icon">👑</div><div class="jabatan-label">TLM</div></div>
+        <div class="jabatan-card" onclick="pilihJabatan('Manager',this)"><div class="jabatan-icon">📋</div><div class="jabatan-label">Manager</div></div>
+        <div class="jabatan-card" onclick="pilihJabatan('SPV',this)"><div class="jabatan-icon">👥</div><div class="jabatan-label">SPV</div></div>
+      </div>
+      <div class="field-label">Nama kamu</div>
+      <select id="sel-nama"><option value="">— Pilih nama —</option></select>
+      <div class="field-label">Tanggal pengisian</div>
+      <input type="date" id="tgl-input">
+      <div class="week-info" id="week-info" style="display:none">📅 <span id="week-display"></span></div>
+      <button class="btn btn-primary btn-full" onclick="mulaiForm()">Mulai penilaian →</button>
+    </div>
+  </div>
+
+  <div id="s-form" style="display:none">
+    <div class="progress-wrap">
+      <div class="progress-info"><span id="prog-label"></span><span id="prog-pct"></span></div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+    <div id="form-content"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevStep()">← Sebelumnya</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextStep()">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div id="s-summary" style="display:none">
+    <div class="card">
+      <div class="card-title">Ringkasan penilaian</div>
+      <div class="card-sub" id="sum-info"></div>
+      <div id="sum-content"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="backToForm()">← Koreksi</button>
+        <button class="btn btn-primary" id="btn-submit" onclick="submitForm()">✓ Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-done" style="display:none">
+    <div class="card" style="text-align:center; padding: 2.5rem 1.5rem;">
+      <div class="done-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+      <div class="card-title" style="margin-bottom:0.5rem;">Penilaian terkirim!</div>
+      <p style="font-size:14px; color:var(--teks-muted); margin-bottom:1.5rem;">Terima kasih! Data sudah masuk ke Google Sheets. Ada koreksi? Hubungi Raii atau Nadzril.</p>
+      <button class="btn btn-secondary btn-full" onclick="resetApp()">Isi penilaian lain</button>
+    </div>
+  </div>
+
+  <div id="s-admin" style="display:none">
+    <div class="admin-panel">
+      <div class="admin-title">Panel Admin</div>
+      <div class="admin-sub">Halo <span id="admin-nama-display"></span>! Data penilaian dari Google Sheets:</div>
+      <div id="admin-responses"><div class="loading"><span class="spinner"></span>Memuat data...</div></div>
+      <div style="margin-top:1.25rem; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-cream" onclick="bukaSheets()">📊 Buka Google Sheets</button>
+        <button class="btn btn-secondary" onclick="loadAdminData()" style="font-size:13px;">🔄 Refresh</button>
+      </div>
+    </div>
+    <button class="btn btn-secondary" onclick="keluarAdmin()" style="width:100%;">← Kembali ke form</button>
+  </div>
+</div>
+
+<div id="modal-admin" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-title">Login Admin</div>
+    <div class="modal-sub">Khusus untuk Raii & Nadzril.</div>
+    <div class="field-label">Nama</div>
+    <select id="admin-nama">
+      <option value="">— Pilih nama —</option>
+      <option value="Raii">Raii</option>
+      <option value="Nadzril">Nadzril</option>
+    </select>
+    <div class="field-label">Password</div>
+    <input type="password" id="admin-pass" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <div class="error-msg" id="admin-error" style="display:none">Password salah atau nama belum dipilih.</div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="tutupModal()">Batal</button>
+      <button class="btn btn-primary" onclick="loginAdmin()">Masuk →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASS = "KPI@ADBIS";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw4RLW67Fp8_TcLKZ9cdcndrze7wglEvcBG9pH2GKLHQI7ZvqgzLituUPj9GehocYIA/exec";
+const SHEETS_LINK = "https://docs.google.com/spreadsheets/d/1_rS0Hk9oahZgJsl3NF9txPXFBLdXKLl8l-0-8not9VI/edit";
+
+const DATA = {
+  TLM: {
+    penilai: ["TLM 1","TLM 2","TLM 3"],
+    dinilai: [
+      {nama:"Jesqi Cinkaulia",jabatan:"Manager Secretary"},
+      {nama:"Andi Nurul Athifah",jabatan:"Manager Finance"},
+      {nama:"Hideyoshi Hirota",jabatan:"Manager HRD"},
+      {nama:"Pingkan Salsabila Dara Puti",jabatan:"Manager Entrepreneurship"},
+      {nama:"Samueli Rafael Telaumbanua",jabatan:"Manager ACT"},
+      {nama:"Angga Nugraha",jabatan:"Manager EXTAFF"},
+      {nama:"Salsabila Syifa Radina",jabatan:"Manager MEIN"},
+      {nama:"Yeriksi Limbong",jabatan:"Manager Advocacy"}
+    ]
+  },
+  Manager: {
+    penilai: {
+      "Jesqi Cinkaulia":{dept:"Secretary",dinilai:[
+        {nama:"Fawwaz Omar Gastiadirizal Nasution",jabatan:"Staff Inventaris"},
+        {nama:"Khalifa Fikri Amalina",jabatan:"Staff Operasional"},
+        {nama:"Amanda Salwa Mahdar",jabatan:"Staff Administrasi"},
+        {nama:"Ayu Diah Pramesti",jabatan:"Staff Dokumentasi Laporan"}
+      ]},
+      "Andi Nurul Athifah":{dept:"Finance",dinilai:[
+        {nama:"Khanza Hanifah",jabatan:"Staff Accounting Kas"},
+        {nama:"Keysha Dica Aurelia",jabatan:"Staff Accounting Jurnal"},
+        {nama:"Aghni Alicia Sofi",jabatan:"Staff Budgeting"},
+        {nama:"Nursyfa Alawiyah Thoyibah",jabatan:"Staff Auditing"}
+      ]},
+      "Hideyoshi Hirota":{dept:"HRD",dinilai:[
+        {nama:"Marina Septania Putri",jabatan:"SPV Kaderisasi"},
+        {nama:"Zamazam Sahidan Rahman",jabatan:"SPV Eksternal"},
+        {nama:"Nazdril Fauzan Lelan P",jabatan:"SPV Internal"}
+      ]},
+      "Pingkan Salsabila Dara Puti":{dept:"Entrepreneurship",dinilai:[
+        {nama:"Rifani Aulya Sofyan",jabatan:"SPV Fundraising"},
+        {nama:"Fariska Dhitia Sambuaga",jabatan:"SPV Entrepreneur Development"}
+      ]},
+      "Samueli Rafael Telaumbanua":{dept:"ACT",dinilai:[
+        {nama:"Gyva Althea Mezzaluna",jabatan:"SPV Togetherness"},
+        {nama:"Epipah Ikhsan",jabatan:"SPV Talent"},
+        {nama:"Hasabyan Fazli Zahran",jabatan:"SPV Wadah"}
+      ]},
+      "Angga Nugraha":{dept:"EXTAFF",dinilai:[
+        {nama:"Jolin",jabatan:"SPV Pengabdian Masyarakat"},
+        {nama:"Aqila Diana Sofi",jabatan:"SPV Hubungan Lembaga"}
+      ]},
+      "Salsabila Syifa Radina":{dept:"MEIN",dinilai:[
+        {nama:"Muhamad Razan Nurfajri",jabatan:"SPV Publikasi dan Dokumentasi"},
+        {nama:"Noviriana Nurrisa Lestari",jabatan:"SPV Content Creator"},
+        {nama:"Salwa Syafa Aurellia",jabatan:"SPV Design"}
+      ]},
+      "Yeriksi Limbong":{dept:"Advocacy",dinilai:[
+        {nama:"Lingga Tri Kurnia Setyobudhi",jabatan:"SPV Aspirasi"},
+        {nama:"Raisa Fakhira Azhar",jabatan:"SPV Info Akademik"}
+      ]}
+    }
+  },
+  SPV: {
+    dept: {
+      "HRD":{
+        "Marina Septania Putri":[
+          {nama:"Nicholas Saputra",jabatan:"Staff Kaderisasi"},
+          {nama:"Meutia Lathifa",jabatan:"Staff Kaderisasi"}
+        ],
+        "Zamazam Sahidan Rahman":[
+          {nama:"Indi Hardiananti",jabatan:"Staff Eksternal"},
+          {nama:"Rengga Saputra",jabatan:"Staff Eksternal"},
+          {nama:"Muhammad Ibnu Hikam",jabatan:"Staff Eksternal"},
+          {nama:"Eghina Salsabilla",jabatan:"Staff Eksternal"}
+        ],
+        "Nazdril Fauzan Lelan P":[
+          {nama:"Rizky Akmal Fadhillah",jabatan:"Staff Internal"},
+          {nama:"Fikri Haidar Sawego",jabatan:"Staff Internal"},
+          {nama:"Muhammad Raffi Athallasyah Maenaki",jabatan:"Staff Internal"},
+          {nama:"Zahra Ramadhani",jabatan:"Staff Internal"}
+        ]
+      },
+      "Entrepreneurship":{
+        "Rifani Aulya Sofyan":[
+          {nama:"Iffa Yahyun Nadhifa",jabatan:"Staff Fundraising"},
+          {nama:"Marzya Zyalzyabila",jabatan:"Staff Fundraising"},
+          {nama:"Vicky Aulia Chandra",jabatan:"Staff Fundraising"},
+          {nama:"Muhamad Rizki Al Gifari",jabatan:"Staff Fundraising"},
+          {nama:"Tri Utami Widyaningsih",jabatan:"Staff Fundraising"}
+        ],
+        "Fariska Dhitia Sambuaga":[
+          {nama:"Raden Kesha Akbar",jabatan:"Staff Entrepreneur Development"},
+          {nama:"Thykha Agusthy Dwi Yumandha",jabatan:"Staff Entrepreneur Development"},
+          {nama:"Farid Al Ansyari",jabatan:"Staff Entrepreneur Development"}
+        ]
+      },
+      "ACT":{
+        "Gyva Althea Mezzaluna":[
+          {nama:"Priska Aulia Wardhani",jabatan:"Staff Togetherness"},
+          {nama:"Lathiva",jabatan:"Staff Togetherness"},
+          {nama:"Faizal Pajari",jabatan:"Staff Togetherness"},
+          {nama:"Muhammad Arkhan Al Faruqi",jabatan:"Staff Togetherness"}
+        ],
+        "Epipah Ikhsan":[
+          {nama:"Arif Achmad Altafsyah",jabatan:"Staff Talent"},
+          {nama:"Mochamad Lutfhi Syahputra",jabatan:"Staff Talent"}
+        ],
+        "Hasabyan Fazli Zahran":[
+          {nama:"Nur Hafiizh Putra Iskandar",jabatan:"Staff Wadah"},
+          {nama:"Anggun Puti Maharani",jabatan:"Staff Wadah"}
+        ]
+      },
+      "EXTAFF":{
+        "Jolin":[
+          {nama:"Nishrina Nur Lazuardi",jabatan:"Staff Pengabdian Masyarakat"},
+          {nama:"Khotibul Umam Al Isyrafi",jabatan:"Staff Pengabdian Masyarakat"},
+          {nama:"Nadya Badzlin",jabatan:"Staff Pengabdian Masyarakat"},
+          {nama:"Muhammad Rizky Fadillah",jabatan:"Staff Pengabdian Masyarakat"}
+        ],
+        "Aqila Diana Sofi":[
+          {nama:"Razwa Zahara Maulidiya",jabatan:"Staff Hubungan Lembaga"},
+          {nama:"Tommy Rizkya",jabatan:"Staff Hubungan Lembaga"},
+          {nama:"Webi Suryawan Nuriman",jabatan:"Staff Hubungan Lembaga"},
+          {nama:"Nadhifa Syahrani",jabatan:"Staff Hubungan Lembaga"}
+        ]
+      },
+      "MEIN":{
+        "Muhamad Razan Nurfajri":[
+          {nama:"Revina Dwi Ananda",jabatan:"Staff Publikasi dan Dokumentasi"},
+          {nama:"Fadhil Satria Atmadja",jabatan:"Staff Publikasi dan Dokumentasi"}
+        ],
+        "Noviriana Nurrisa Lestari":[
+          {nama:"Nella Extitania",jabatan:"Staff Content Creator"},
+          {nama:"Saskia Fridiana",jabatan:"Staff Content Creator"},
+          {nama:"Shabrina Keysa Amatulkarim",jabatan:"Staff Content Creator"},
+          {nama:"Vivian Agnes Marriettha",jabatan:"Staff Content Creator"}
+        ],
+        "Salwa Syafa Aurellia":[
+          {nama:"Yulia Dwi Kartika",jabatan:"Staff Design"},
+          {nama:"Atika Kurniati Fatoni",jabatan:"Staff Design"},
+          {nama:"Tyara Nadira Putri",jabatan:"Staff Design"},
+          {nama:"Muhammad Feriyanto",jabatan:"Staff Design"}
+        ]
+      },
+      "Advocacy":{
+        "Lingga Tri Kurnia Setyobudhi":[
+          {nama:"Muhammad Akram Ziyad",jabatan:"Staff Aspirasi"},
+          {nama:"Adinda Arsha Weliyanto",jabatan:"Staff Aspirasi"},
+          {nama:"Moch Rafid Budiana",jabatan:"Staff Aspirasi"},
+          {nama:"Fakhri Haidar Sawego",jabatan:"Staff Aspirasi"}
+        ],
+        "Raisa Fakhira Azhar":[
+          {nama:"Atikah Rusyda Azmi",jabatan:"Staff Info Akademik"},
+          {nama:"Oktavina Rizky Alana",jabatan:"Staff Info Akademik"},
+          {nama:"Faranacy Olivia Subiyantoro",jabatan:"Staff Info Akademik"}
+        ]
+      }
+    }
+  }
+};
+
+const KPIS_PILIHAN = [
+  {id:"kpi11",label:"KPI 1.1",nama:"Kehadiran rapat",opts:[
+    {v:"100",t:"100 — hadir tepat waktu"},
+    {v:"80",t:"80 — hadir tapi telat >15 menit"},
+    {v:"60",t:"60 — tidak hadir, izin tepat waktu"},
+    {v:"40",t:"40 — tidak hadir, izin terlambat"},
+    {v:"0",t:"0 — tidak hadir tanpa izin"}
+  ]},
+  {id:"kpi12",label:"KPI 1.2",nama:"Kehadiran proker internal",opts:[
+    {v:"100",t:"100 — hadir semua proker"},
+    {v:"80",t:"80 — hadir tapi telat >15 menit"},
+    {v:"60",t:"60 — tidak hadir, izin tepat waktu"},
+    {v:"40",t:"40 — tidak hadir, izin terlambat"},
+    {v:"0",t:"0 — tidak hadir sama sekali"}
+  ]},
+  {id:"kpi13",label:"KPI 1.3",nama:"Prestasi eksternal",opts:[
+    {v:"100",t:"100 — juara internasional"},
+    {v:"80",t:"80 — juara nasional"},
+    {v:"60",t:"60 — ikut lomba"},
+    {v:"0",t:"0 — tidak ikut lomba"}
+  ]},
+  {id:"kpi21",label:"KPI 2.1",nama:"Penyelesaian proker/jobdesk",opts:[
+    {v:"100",t:"100 — selesai sesuai timeline"},
+    {v:"80",t:"80 — selesai tidak sesuai timeline"},
+    {v:"40",t:"40 — tidak selesai, masalah eksternal"},
+    {v:"0",t:"0 — tidak selesai, masalah internal"}
+  ]},
+  {id:"kpi22",label:"KPI 2.2",nama:"Kualitas / tercapainya tujuan",opts:[
+    {v:"100",t:"100 — tujuan tercapai"},
+    {v:"70",t:"70 — tujuan tidak tercapai"},
+    {v:"0",t:"0 — proker tidak terlaksana"}
+  ]},
+  {id:"kpi4",label:"KPI 4",nama:"Kepuasan anggota",opts:[
+    {v:"100",t:"100 — sangat memuaskan"},
+    {v:"95",t:"95"},
+    {v:"90",t:"90"},
+    {v:"85",t:"85 — memuaskan"}
+  ]}
+];
+
+const KPIS_SLIDER = [
+  {id:"kpi31",label:"KPI 3.1",nama:"Responsif & solutif dalam komunikasi"},
+  {id:"kpi32",label:"KPI 3.2",nama:"Responsif dalam rapat departemen"},
+  {id:"kpi33",label:"KPI 3.3",nama:"Responsif dalam rapat UMUM"}
+];
+
+const DATA_KONTEKS = [
+  {id:"jml_rapat", label:"Jumlah rapat bulan ini"},
+  {id:"jml_proker", label:"Jumlah proker internal bulan ini"},
+  {id:"jml_lomba", label:"Jumlah lomba yang diikuti"},
+  {id:"jml_proker_tangani", label:"Jumlah proker yang ditangani"},
+  {id:"jml_rapat_dept", label:"Jumlah rapat departemen"},
+  {id:"jml_rapat_umum", label:"Jumlah rapat UMUM"}
+];
+
+function getSliderLabel(val) {
+  if (val >= 90) return {text:"Sangat aktif & solutif (90–100)", cls:"label-green", emoji:"🟢"};
+  if (val >= 75) return {text:"Cukup aktif (75–89)", cls:"label-green", emoji:"🟡"};
+  if (val >= 60) return {text:"Kurang aktif (60–74)", cls:"label-yellow", emoji:"🟠"};
+  return {text:"Pasif / tidak berpartisipasi (<60)", cls:"label-red", emoji:"🔴"};
+}
+
+let state = { jabatan:"", namaKey:"", dinilai:[], step:0, answers:{}, konteks:{} };
+
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth()+1).padStart(2,'0');
+const dd = String(today.getDate()).padStart(2,'0');
+document.getElementById("tgl-input").value = `${yyyy}-${mm}-${dd}`;
+updateWeekInfo();
+document.getElementById("tgl-input").addEventListener("change", updateWeekInfo);
+
+function updateWeekInfo() {
+  const val = document.getElementById("tgl-input").value;
+  if (!val) return;
+  const d = new Date(val);
+  const options = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
+  const weekNum = getWeekNumber(d);
+  document.getElementById("week-display").textContent = `${d.toLocaleDateString("id-ID",options)} — Minggu ke-${weekNum}`;
+  document.getElementById("week-info").style.display = "block";
+}
+
+function getWeekNumber(d) {
+  const start = new Date(d.getFullYear(),0,1);
+  return Math.ceil(((d-start)/86400000 + start.getDay()+1)/7);
+}
+
+function getTanggalFormatted() {
+  const val = document.getElementById("tgl-input").value;
+  if (!val) return "";
+  const d = new Date(val);
+  return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+}
+
+function pilihJabatan(j,el) {
+  state.jabatan = j;
+  document.querySelectorAll(".jabatan-card").forEach(c=>c.classList.remove("selected"));
+  el.classList.add("selected");
+  const sel = document.getElementById("sel-nama");
+  sel.innerHTML = '<option value="">— Pilih nama —</option>';
+  if (j==="TLM") {
+    DATA.TLM.penilai.forEach(n=>sel.innerHTML+=`<option value="${n}">${n}</option>`);
+  } else if (j==="Manager") {
+    Object.keys(DATA.Manager.penilai).forEach(n=>{
+      const dept=DATA.Manager.penilai[n].dept;
+      sel.innerHTML+=`<option value="${n}">${n} — ${dept}</option>`;
+    });
+  } else {
+    Object.keys(DATA.SPV.dept).forEach(dept=>{
+      sel.innerHTML+=`<optgroup label="— ${dept} —">`;
+      Object.keys(DATA.SPV.dept[dept]).forEach(n=>{
+        sel.innerHTML+=`<option value="${dept}||${n}">${n}</option>`;
+      });
+      sel.innerHTML+=`</optgroup>`;
+    });
+  }
+}
+
+function mulaiForm() {
+  if (!state.jabatan) { alert("Pilih jabatanmu dulu ya!"); return; }
+  const namaVal = document.getElementById("sel-nama").value;
+  if (!namaVal) { alert("Pilih namamu dulu ya!"); return; }
+  if (!document.getElementById("tgl-input").value) { alert("Pilih tanggal dulu ya!"); return; }
+  state.namaKey = namaVal;
+  if (state.jabatan==="TLM") {
+    state.dinilai = DATA.TLM.dinilai;
+  } else if (state.jabatan==="Manager") {
+    state.dinilai = DATA.Manager.penilai[namaVal].dinilai;
+  } else {
+    const [dept,nama] = namaVal.split("||");
+    state.dinilai = DATA.SPV.dept[dept][nama];
+    state.namaKey = nama;
+  }
+  state.step = 0;
+  state.answers = {};
+  state.konteks = {};
+  document.getElementById("s-login").style.display="none";
+  document.getElementById("s-form").style.display="block";
+  renderStep();
+}
+
+function inisial(nama) {
+  return nama.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
+}
+
+function renderStep() {
+  const p = state.dinilai[state.step];
+  const total = state.dinilai.length;
+  const pct = Math.round((state.step/total)*100);
+  document.getElementById("prog-label").textContent = `Menilai ${state.step+1} dari ${total} orang`;
+  document.getElementById("prog-pct").textContent = pct+"%";
+  document.getElementById("prog-fill").style.width = pct+"%";
+  document.getElementById("btn-next").textContent = state.step===total-1 ? "Selesai ✓" : "Berikutnya →";
+
+  const key = p.nama;
+  if (!state.answers[key]) state.answers[key] = {};
+  if (!state.konteks[key]) state.konteks[key] = {};
+
+  let html = `<div class="card">
+    <div class="person-card">
+      <div class="avatar">${inisial(p.nama)}</div>
+      <div><div class="person-nama">${p.nama}</div><div class="person-jabatan">${p.jabatan}</div></div>
+    </div>
+
+    <div class="data-section">
+      <div class="data-section-title">📊 Data konteks penilaian</div>
+      <div class="data-grid">`;
+
+  DATA_KONTEKS.forEach(d => {
+    const val = state.konteks[key][d.id] || "";
+    html += `<div class="data-row">
+      <div class="data-label">${d.label}</div>
+      <input type="number" class="data-input" min="0" value="${val}" id="ctx_${key.replace(/\s/g,'_')}_${d.id}" placeholder="0">
+    </div>`;
+  });
+
+  html += `</div></div><div class="divider"></div>`;
+
+  KPIS_PILIHAN.forEach((k,i) => {
+    if (i>0) html += `<div class="divider"></div>`;
+    html += `<div class="kpi-block">
+      <div class="kpi-head">${k.label}</div>
+      <div class="kpi-nama">${k.nama}</div>
+      <div class="opts">`;
+    k.opts.forEach(o => {
+      const sel = state.answers[key][k.id]===o.v ? " selected" : "";
+      html += `<button class="opt-btn${sel}" onclick="pilihOpt('${key}','${k.id}','${o.v}',this)">${o.t}</button>`;
+    });
+    html += `</div></div>`;
+  });
+
+  html += `<div class="divider"></div>`;
+
+  KPIS_SLIDER.forEach((k,i) => {
+    if (i>0) html += `<div class="divider"></div>`;
+    const curVal = state.answers[key][k.id] || 75;
+    const lbl = getSliderLabel(curVal);
+    html += `<div class="kpi-block">
+      <div class="kpi-head">${k.label}</div>
+      <div class="kpi-nama">${k.nama}</div>
+      <div class="slider-wrap">
+        <div class="slider-row">
+          <span class="slider-val" id="slv_${key.replace(/\s/g,'_')}_${k.id}">${curVal}</span>
+          <input type="range" min="0" max="100" value="${curVal}"
+            oninput="updateSlider('${key}','${k.id}',this.value)"
+            style="flex:1">
+        </div>
+        <div id="sll_${key.replace(/\s/g,'_')}_${k.id}">
+          <span class="slider-label ${lbl.cls}">${lbl.emoji} ${lbl.text}</span>
+        </div>
+        <div class="slider-scale">
+          <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById("form-content").innerHTML = html;
+
+  // Restore slider values
+  KPIS_SLIDER.forEach(k => {
+    if (state.answers[key][k.id]) {
+      updateSlider(key, k.id, state.answers[key][k.id]);
+    } else {
+      state.answers[key][k.id] = 75;
+    }
+  });
+
+  window.scrollTo(0,0);
+}
+
+function updateSlider(key, kpiId, val) {
+  val = parseInt(val);
+  state.answers[key][kpiId] = val;
+  const safeKey = key.replace(/\s/g,'_');
+  const valEl = document.getElementById(`slv_${safeKey}_${kpiId}`);
+  const lblEl = document.getElementById(`sll_${safeKey}_${kpiId}`);
+  if (valEl) valEl.textContent = val;
+  if (lblEl) {
+    const lbl = getSliderLabel(val);
+    lblEl.innerHTML = `<span class="slider-label ${lbl.cls}">${lbl.emoji} ${lbl.text}</span>`;
+  }
+}
+
+function pilihOpt(key,kpiId,val,el) {
+  state.answers[key][kpiId] = val;
+  el.closest(".opts").querySelectorAll(".opt-btn").forEach(b=>b.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function saveKonteks() {
+  const p = state.dinilai[state.step];
+  const key = p.nama;
+  if (!state.konteks[key]) state.konteks[key] = {};
+  DATA_KONTEKS.forEach(d => {
+    const el = document.getElementById(`ctx_${key.replace(/\s/g,'_')}_${d.id}`);
+    if (el) state.konteks[key][d.id] = el.value || "0";
+  });
+}
+
+function nextStep() {
+  saveKonteks();
+  const p = state.dinilai[state.step];
+  const ans = state.answers[p.nama]||{};
+  const missingPilihan = KPIS_PILIHAN.filter(k=>!ans[k.id]);
+  if (missingPilihan.length) { alert(`Masih ada ${missingPilihan.length} KPI yang belum dipilih!`); return; }
+  if (state.step < state.dinilai.length-1) { state.step++; renderStep(); }
+  else showSummary();
+}
+
+function prevStep() {
+  saveKonteks();
+  if (state.step>0) { state.step--; renderStep(); }
+  else { document.getElementById("s-form").style.display="none"; document.getElementById("s-login").style.display="block"; }
+}
+
+function showSummary() {
+  document.getElementById("s-form").style.display="none";
+  document.getElementById("s-summary").style.display="block";
+  const tgl = getTanggalFormatted();
+  const weekNum = getWeekNumber(new Date(document.getElementById("tgl-input").value));
+  document.getElementById("sum-info").textContent = `${state.namaKey} — ${tgl} (Minggu ke-${weekNum})`;
+
+  let html = "";
+  state.dinilai.forEach(p => {
+    const a = state.answers[p.nama]||{};
+    const k = state.konteks[p.nama]||{};
+    html += `<div class="summary-person">
+      <div class="summary-nama">${p.nama} <span style="font-weight:400;color:var(--teks-muted);font-size:12px;">${p.jabatan}</span></div>`;
+
+    DATA_KONTEKS.forEach(d => {
+      html += `<div class="summary-row"><span class="summary-kpi">📊 ${d.label}</span><span class="summary-val">${k[d.id]||"0"}</span></div>`;
+    });
+    [...KPIS_PILIHAN, ...KPIS_SLIDER].forEach(kpi => {
+      html += `<div class="summary-row"><span class="summary-kpi">${kpi.label} ${kpi.nama}</span><span class="summary-val">${a[kpi.id]||"-"}</span></div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById("sum-content").innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+function backToForm() {
+  document.getElementById("s-summary").style.display="none";
+  document.getElementById("s-form").style.display="block";
+  state.step = state.dinilai.length-1;
+  renderStep();
+}
+
+async function submitForm() {
+  const btn = document.getElementById("btn-submit");
+  btn.disabled = true;
+  btn.textContent = "Mengirim...";
+  const tgl = getTanggalFormatted();
+  const weekNum = getWeekNumber(new Date(document.getElementById("tgl-input").value));
+  const tanggalFull = `${tgl} (Minggu ke-${weekNum})`;
+
+  const rows = state.dinilai.map(p => {
+    const a = state.answers[p.nama]||{};
+    const k = state.konteks[p.nama]||{};
+    return {
+      nama: p.nama, jabatan_dinilai: p.jabatan,
+      jml_rapat: k.jml_rapat||"0",
+      jml_proker: k.jml_proker||"0",
+      jml_lomba: k.jml_lomba||"0",
+      jml_proker_tangani: k.jml_proker_tangani||"0",
+      jml_rapat_dept: k.jml_rapat_dept||"0",
+      jml_rapat_umum: k.jml_rapat_umum||"0",
+      kpi11: a.kpi11||"", kpi12: a.kpi12||"", kpi13: a.kpi13||"",
+      kpi21: a.kpi21||"", kpi22: a.kpi22||"",
+      kpi31: a.kpi31||"", kpi32: a.kpi32||"", kpi33: a.kpi33||"",
+      kpi4: a.kpi4||""
+    };
+  });
+
+  const payload = { penilai: state.namaKey, jabatan: state.jabatan, tanggal: tanggalFull, rows };
+
+  try {
+    await fetch(SHEET_URL, {
+      method:"POST", mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    document.getElementById("s-summary").style.display="none";
+    document.getElementById("s-done").style.display="block";
+    window.scrollTo(0,0);
+  } catch(err) {
+    alert("Gagal mengirim. Coba lagi ya!");
+    btn.disabled = false;
+    btn.textContent = "✓ Submit";
+  }
+}
+
+function resetApp() {
+  state = {jabatan:"",namaKey:"",dinilai:[],step:0,answers:{},konteks:{}};
+  document.getElementById("s-done").style.display="none";
+  document.getElementById("s-login").style.display="block";
+  document.getElementById("sel-nama").innerHTML='<option value="">— Pilih nama —</option>';
+  document.querySelectorAll(".jabatan-card").forEach(c=>c.classList.remove("selected"));
+}
+
+function bukaAdmin() { document.getElementById("modal-admin").style.display="flex"; }
+function tutupModal() {
+  document.getElementById("modal-admin").style.display="none";
+  document.getElementById("admin-error").style.display="none";
+  document.getElementById("admin-pass").value="";
+}
+
+function loginAdmin() {
+  const nama = document.getElementById("admin-nama").value;
+  const pass = document.getElementById("admin-pass").value;
+  if (!nama || pass!==PASS) { document.getElementById("admin-error").style.display="block"; return; }
+  tutupModal();
+  document.getElementById("admin-nama-display").textContent = nama;
+  ["s-login","s-done","s-summary","s-form"].forEach(id=>document.getElementById(id).style.display="none");
+  document.getElementById("s-admin").style.display="block";
+  loadAdminData();
+}
+
+async function loadAdminData() {
+  document.getElementById("admin-responses").innerHTML='<div class="loading"><span class="spinner"></span>Memuat data dari Google Sheets...</div>';
+  try {
+    const res = await fetch(SHEET_URL+"?action=get");
+    const json = await res.json();
+    if (json.status==="ok" && json.data.length>1) {
+      const rows = json.data.slice(1);
+      const grouped = {};
+      rows.forEach(r => {
+        const key = `${r[1]}||${r[2]}||${r[0]}`;
+        if (!grouped[key]) grouped[key] = {penilai:r[1],jabatan:r[2],tanggal:r[0],count:0};
+        grouped[key].count++;
+      });
+      let html = "";
+      Object.values(grouped).forEach(g => {
+        html += `<div class="resp-card">
+          <div>
+            <div class="resp-nama">${g.penilai} <span class="tag-dept">${g.jabatan}</span></div>
+            <div class="resp-info">${g.tanggal}</div>
+          </div>
+          <span class="resp-count">${g.count} orang</span>
+        </div>`;
+      });
+      document.getElementById("admin-responses").innerHTML = html;
+    } else {
+      document.getElementById("admin-responses").innerHTML='<div class="empty-state">Belum ada data penilaian yang masuk.</div>';
+    }
+  } catch(err) {
+    document.getElementById("admin-responses").innerHTML='<div class="empty-state">Gagal memuat data. Cek koneksi internet kamu.</div>';
+  }
+}
+
+function bukaSheets() { window.open(SHEETS_LINK,"_blank"); }
+function keluarAdmin() {
+  document.getElementById("s-admin").style.display="none";
+  document.getElementById("s-login").style.display="block";
+}
+</script>
+</body>
+</html>
